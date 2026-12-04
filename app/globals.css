@@ -1,0 +1,513 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ink-3: var(--ink-3);
+  --color-canvas: var(--canvas);
+  --color-skeleton: var(--skeleton);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-lime: var(--tint-lime);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-lemon: var(--tint-lemon);
+  --color-tint-lilac: var(--tint-lilac);
+  --radius-panel: 28px;
+  --radius-fig: 20px;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --canvas: #fcfcfc;
+  --skeleton: #e9e9e6;
+  --scroll-thumb: #d4d4d0;
+  --scroll-thumb-hover: #a3a3ab;
+  --thumb-outline: oklch(0 0 0 / 0.1);
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #131316;
+  --card: #ffffff;
+  --card-foreground: #131316;
+  --popover: #ffffff;
+  --popover-foreground: #131316;
+  --primary: #131316;
+  --primary-foreground: #ffffff;
+  --secondary: #efefed;
+  --secondary-foreground: #131316;
+  --muted: #f5f5f3;
+  --muted-foreground: #4b4b55;
+  --accent: #f5f5f3;
+  --accent-foreground: #131316;
+  --destructive: #ef4a41;
+  --border: #e9e9e6;
+  --input: #e9e9e6;
+  --ring: #9a9aa3;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.75rem;
+  --sidebar: #f5f5f3;
+  --sidebar-foreground: #131316;
+  --sidebar-primary: #131316;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efefed;
+  --sidebar-accent-foreground: #131316;
+  --sidebar-border: #e9e9e6;
+  --sidebar-ring: #9a9aa3;
+}
+
+/* :root.dark outranks the later :root blocks below. */
+:root.dark {
+  --canvas: #0e0e10;
+  --skeleton: #2a2a2f;
+  --background: #151518;
+  --foreground: #f2f2f0;
+  --card: #151518;
+  --card-foreground: #f2f2f0;
+  --popover: #1c1c20;
+  --popover-foreground: #f2f2f0;
+  --primary: #f2f2f0;
+  --primary-foreground: #131316;
+  --secondary: #26262b;
+  --secondary-foreground: #f2f2f0;
+  --muted: #1d1d21;
+  --muted-foreground: #a3a3ab;
+  --accent: #26262b;
+  --accent-foreground: #f2f2f0;
+  --destructive: #ff6b61;
+  --border: #2a2a2f;
+  --input: #2a2a2f;
+  --ring: #6b6b75;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: #0e0e10;
+  --sidebar-foreground: #f2f2f0;
+  --sidebar-primary: #f2f2f0;
+  --sidebar-primary-foreground: #131316;
+  --sidebar-accent: #26262b;
+  --sidebar-accent-foreground: #f2f2f0;
+  --sidebar-border: #2a2a2f;
+  --sidebar-ring: #6b6b75;
+
+  /* Brand tints, deepened so platform chips sit quietly on dark surfaces. */
+  --ink-3: #8b8b95;
+  --tint-sky: #172b3d;
+  --tint-lime: #263016;
+  --tint-pink: #3d1d29;
+  --tint-lemon: #39321a;
+  --tint-lilac: #2e2550;
+  --scroll-thumb: #3a3a40;
+  --scroll-thumb-hover: #55555f;
+  --thumb-outline: oklch(1 0 0 / 0.08);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ---------- Brand tokens (shared with the landing page) ---------- */
+
+:root {
+  --ink-3: #55555f;
+  --tint-sky: #e2f3ff;
+  --tint-lime: #eef8c6;
+  --tint-pink: #ffe7ef;
+  --tint-lemon: #fff5bf;
+  --tint-lilac: #cdbcff;
+  --strike: #ef4a41;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer components {
+  /* Brand strikethrough drawn as a line. */
+  .strike {
+    position: relative;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .strike::after {
+    content: "";
+    position: absolute;
+    left: -0.04em;
+    right: -0.04em;
+    top: 54%;
+    height: max(3px, 0.075em);
+    border-radius: 999px;
+    background: var(--strike);
+    transform-origin: left center;
+  }
+
+  /* Thumbnails, and the gradients shown when an item has no image. */
+  .thumb {
+    outline: 1px solid var(--thumb-outline);
+    outline-offset: -1px;
+  }
+  .thumb-amber { background: linear-gradient(135deg, #ffd08a, #f08a3c); }
+  .thumb-rose  { background: linear-gradient(160deg, #ffc4d4, #f2557c); }
+  .thumb-stone { background: linear-gradient(135deg, #eee6d8, #b9a98d); }
+  .thumb-sage  { background: linear-gradient(150deg, #c9ecb5, #5fb383); }
+  .thumb-lemon { background: linear-gradient(135deg, #fff3a0, #f3c623); }
+  .thumb-sky   { background: linear-gradient(160deg, #c2ecfc, #2f7bf2); }
+}
+
+/* ---------- Load motion ---------- */
+
+@keyframes enter-rise {
+  from { opacity: 0; filter: blur(4px); transform: translateY(12px); }
+}
+@keyframes enter-fade {
+  from { opacity: 0; }
+}
+.enter {
+  animation: enter-fade 300ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 100ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation-name: enter-rise; }
+
+  .paste-icon {
+    transition-property: opacity, scale, filter;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    @starting-style { opacity: 0; scale: 0.25; filter: blur(4px); }
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+/* Chromium and Safari: thin pill thumb inset from the edge, tinted from the ink scale. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background: var(--scroll-thumb) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--ink-3);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Firefox ignores the pseudo-elements; give it the same colours, scoped to Gecko. */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+
+/* ---------- Micro-interactions ---------- */
+
+/* Paste field lifts to white while you type in it. */
+.paste-field {
+  transition-property: background-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+.paste-field:focus-within {
+  background-color: var(--background);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 12px 32px -16px rgb(10 60 120 / 0.35);
+}
+
+/* Hint line: each new message cross-fades in. */
+.hint-swap {
+  transition-property: opacity, filter;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  @starting-style {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: card-in 400ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Arrows lean toward where they go. */
+    [data-slot="button"] [data-icon="inline-end"],
+    .nudge-out {
+      transition: translate 200ms var(--ease-out);
+    }
+    [data-slot="button"]:hover [data-icon="inline-end"] {
+      translate: 3px 0;
+    }
+    [data-slot="button"]:hover .nudge-out,
+    [data-slot="dropdown-menu-item"]:hover .nudge-out {
+      translate: 2px -2px;
+    }
+    .brand-play {
+      transition: translate 250ms var(--pop);
+    }
+    .brand:hover .brand-play {
+      translate: 1.5px 0;
+    }
+    /* Logo: the lists behind the front card fan out a little. */
+    .brand-back,
+    .brand-mid {
+      transition: translate 300ms var(--pop), rotate 300ms var(--pop);
+    }
+    .brand:hover .brand-back {
+      translate: 0.6px -1.2px;
+      rotate: -18deg;
+    }
+    .brand:hover .brand-mid {
+      translate: -0.6px -0.6px;
+      rotate: 12deg;
+    }
+    /* Cards lift toward the pointer. */
+    .item-card {
+      transition: translate 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+    }
+    .item-card:hover {
+      translate: 0 -2px;
+      box-shadow: 0 16px 32px -20px rgb(10 60 120 / 0.35);
+    }
+  }
+}
+
+/* Logo cards: tilted about their own centres. Base pose lives here so hover can retarget it. */
+.brand-back,
+.brand-mid {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.brand-back { rotate: -14deg; }
+.brand-mid { rotate: 9deg; }
+
+/* ---------- Lists and cards ---------- */
+.list-swap {
+  transition: opacity 150ms ease-out;
+  @starting-style { opacity: 0; }
+}
+.item-card:not(.card-in) {
+  transition-property: opacity, scale, translate, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-out);
+  @starting-style { opacity: 0; scale: 0.96; }
+}
+.toast {
+  transition-property: opacity, translate, filter;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-out);
+  @starting-style { opacity: 0; translate: 0 8px; filter: blur(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-card:not(.card-in),
+  .toast { transition-property: opacity; }
+}
+/* Card menu: shown on hover or focus with a mouse, always shown on touch. */
+@media (hover: hover) and (pointer: fine) {
+  .card-menu {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .item-card:hover .card-menu,
+  .item-card:focus-within .card-menu,
+  .item-row:hover .card-menu,
+  .item-row:focus-within .card-menu,
+  .card-menu[data-popup-open] {
+    opacity: 1;
+  }
+}
+
+/* ---------- Sign-in sky ---------- */
+/* Sky with four soft curved bands rising from the bottom, each a site tint, blurred together. */
+.banded {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#2c8ff0, #2f9af2 30%, #2aa8f5 55%, #17bafa 78%, #01ccfe);
+}
+.band {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: 180%;
+  height: 90%;
+  border-radius: 50%;
+  translate: -50% 0;
+  filter: blur(56px);
+  pointer-events: none;
+}
+.band:nth-child(1) { top: 40%; background: var(--tint-lilac); opacity: 0.9; }
+.band:nth-child(2) { top: 54%; background: #ffb5c9; opacity: 0.85; width: 160%; }
+.band:nth-child(3) { top: 67%; background: #fff3a0; opacity: 0.9; width: 150%; }
+.band:nth-child(4) { top: 80%; background: #c9ef5d; width: 140%; }
+
+/* ---------- Stickers: hand-cut decorations that pop in and wiggle on hover ---------- */
+.sticker {
+  rotate: var(--r, 0deg);
+  filter: drop-shadow(0 6px 10px rgb(19 19 22 / 0.12));
+}
+@keyframes sticker-pop {
+  from { opacity: 0; scale: 0.55; translate: 0 12px; }
+}
+@keyframes sticker-fade {
+  from { opacity: 0; }
+}
+.sticker-load { animation: sticker-fade 400ms ease-out var(--d, 0ms) backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-load { animation: sticker-pop 650ms var(--pop) var(--d, 0ms) backwards; }
+  @media (hover: hover) and (pointer: fine) {
+    .sticker {
+      transition: rotate 450ms var(--pop), transform 450ms var(--pop);
+    }
+    .sticker:not(.sticker-still):hover,
+    .sticker-host:hover .sticker:not(.sticker-still) {
+      rotate: calc(var(--r, 0deg) + 10deg);
+      transform: scale(1.08);
+    }
+  }
+}
+
+/* ---------- Item grid ---------- */
+/* Every row is exactly one landscape card tall (16:9 thumbnail plus the text block), so a
+   vertical card spanning two rows lines up with the cards beside it. */
+.item-grid-zone {
+  container-type: inline-size;
+}
+.item-grid {
+  --cols: 1;
+  --gap: 12px;
+  --meta: 60px;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 9 / 16 + var(--meta));
+  grid-auto-flow: row dense;
+}
+@container (min-width: 520px) { .item-grid { --cols: 2; } }
+@container (min-width: 820px) { .item-grid { --cols: 3; } }
+@container (min-width: 1080px) { .item-grid { --cols: 4; } }
+.item-grid > .is-vertical { grid-row: span 2; }
+.item-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Lightbox ---------- */
+/* Opening and closing morph the card's thumbnail into the dialog's picture and back, while the
+   rest of the page crossfades (View Transitions, see lib/lightbox-motion.ts). */
+::view-transition-group(item-cover) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-old(item-cover),
+::view-transition-new(item-cover) {
+  animation-duration: 420ms;
+  /* Both snapshots fill the morphing box, so the picture doesn't squash. */
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-group(root) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+/* Browsers without View Transitions: the dialog scales and fades in, and out a little quicker. */
+@supports not (view-transition-name: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox,
+    .lightbox-backdrop {
+      transition-property: opacity, scale;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+    }
+    .lightbox[data-starting-style],
+    .lightbox[data-ending-style] {
+      opacity: 0;
+      scale: 0.96;
+    }
+    .lightbox-backdrop[data-starting-style],
+    .lightbox-backdrop[data-ending-style] {
+      opacity: 0;
+    }
+    .lightbox[data-ending-style],
+    .lightbox-backdrop[data-ending-style] {
+      transition-duration: 180ms;
+      transition-timing-function: ease-in;
+    }
+  }
+}
+
+/* Theme switch: every colour changes in the same frame, with no per-element fades. */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
