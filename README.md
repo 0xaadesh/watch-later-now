@@ -59,4 +59,6 @@ Stack: Next.js (App Router), Node's built-in `node:sqlite`, Tailwind CSS, shadcn
 
 ## License
 
-MIT
+[AGPL-3.0](LICENSE). You can self-host, change and share it. If you share a modified version, or run one as a service for other people, you must publish its source under the same license.
+
+Copyright (c) 2026 0xaadesh

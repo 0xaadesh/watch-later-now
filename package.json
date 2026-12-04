@@ -2,7 +2,7 @@
   "name": "watch-later-now",
   "version": "0.1.0",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "scripts": {
     "setup": "bun setup.ts",
     "dev": "next dev",
