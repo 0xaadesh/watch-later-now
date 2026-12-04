@@ -1,4 +1,8 @@
-# watch later now
+<p align="center">
+  <img src="app/icon.svg" width="96" height="96" alt="watch later now logo">
+</p>
+
+<h1 align="center">watch later now</h1>
 
 One watch-later list for YouTube, Instagram and X. Paste a link and it saves the title, caption, thumbnail and length, then files it in lists you name. It doesn't download any videos: you watch on the site the link came from.
 

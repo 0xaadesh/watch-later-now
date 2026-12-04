@@ -15,6 +15,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's own assets and the icon.
-  matcher: ["/((?!_next/static|_next/image|icon.svg|favicon.ico).*)"],
+  // Everything except Next's own assets, the icon and the public stickers (the login page shows them).
+  matcher: ["/((?!_next/static|_next/image|stickers/|icon.svg|favicon.ico).*)"],
 }
