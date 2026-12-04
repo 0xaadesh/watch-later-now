@@ -1,0 +1,22 @@
+services:
+  watch-later-now:
+    build: .
+    image: watch-later-now
+    container_name: watch-later-now
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_USERNAME: ${AUTH_USERNAME:-admin}
+      # Required. Put it in a .env file next to this one, or export it before `docker compose up`.
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD}
+      # Optional. Left empty, one is generated on first start and kept in the data volume.
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      # Optional: a Netscape cookies.txt for Instagram and X links that need a signed-in account.
+      # Mount it (see volumes) and set: YTDLP_COOKIES: /cookies.txt
+    volumes:
+      - watch-later-now-data:/data
+      # - ./cookies.txt:/cookies.txt:ro
+
+volumes:
+  watch-later-now-data:

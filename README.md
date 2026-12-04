@@ -27,6 +27,29 @@ bun run start
 
 Open http://localhost:3000 and sign in.
 
+## Docker
+
+No Bun, Node or yt-dlp needed on the host: the image bundles Node 22 and the standalone yt-dlp.
+
+```bash
+git clone https://github.com/0xaadesh/watch-later-now
+cd watch-later-now
+echo "AUTH_PASSWORD=pick-a-password" > .env
+docker compose up -d --build
+```
+
+Open http://localhost:3000 and sign in as `admin` (set `AUTH_USERNAME` in `.env` to change it). The database and thumbnails live in the `watch-later-now-data` volume. If you leave `AUTH_SECRET` unset, one is generated on first start and kept in that volume, so restarts don't sign you out.
+
+To update the app and the bundled yt-dlp:
+
+```bash
+git pull
+docker compose build --pull
+docker compose up -d
+```
+
+For Instagram and X links that need a signed-in account, mount a `cookies.txt` and set `YTDLP_COOKIES` (see the comments in `docker-compose.yml`).
+
 ## Configuration
 
 All in `.env`. Restart after a change.
